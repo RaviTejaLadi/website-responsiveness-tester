@@ -1,10 +1,12 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Monitor, Tablet, Smartphone, Laptop, RotateCcw, Eye, ExternalLink, AlertCircle } from 'lucide-react';
+import { RotateCcw, Eye, ExternalLink, AlertCircle } from 'lucide-react';
 import { Alert, AlertDescription } from '@/components/ui/alert';
+import { screenSizes } from './utils/screenSizes';
+import { categories } from './utils/categories';
+import type { IDeviceCategories } from './types/IDeviceCategories';
 
 const App = () => {
   const [url, setUrl] = useState('https://example.com');
@@ -16,59 +18,6 @@ const App = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [hasError, setHasError] = useState(false);
   const [useProxy, setUseProxy] = useState(true);
-
-  const screenSizes = {
-    // Mobile Devices
-    'iphone-se': { width: 375, height: 667, label: 'iPhone SE', category: 'Mobile', icon: Smartphone },
-    'iphone-12': { width: 390, height: 844, label: 'iPhone 12/13', category: 'Mobile', icon: Smartphone },
-    'iphone-14-pro': { width: 393, height: 852, label: 'iPhone 14 Pro', category: 'Mobile', icon: Smartphone },
-    'samsung-s21': { width: 360, height: 800, label: 'Samsung S21', category: 'Mobile', icon: Smartphone },
-    'samsung-s23': { width: 384, height: 854, label: 'Samsung S23', category: 'Mobile', icon: Smartphone },
-    'pixel-7': { width: 412, height: 915, label: 'Google Pixel 7', category: 'Mobile', icon: Smartphone },
-    'oneplus-10': { width: 412, height: 919, label: 'OnePlus 10', category: 'Mobile', icon: Smartphone },
-
-    // Tablets
-    'ipad-mini': { width: 768, height: 1024, label: 'iPad Mini', category: 'Tablet', icon: Tablet },
-    'ipad-air': { width: 820, height: 1180, label: 'iPad Air', category: 'Tablet', icon: Tablet },
-    'ipad-pro-11': { width: 834, height: 1194, label: 'iPad Pro 11"', category: 'Tablet', icon: Tablet },
-    'ipad-pro-12': { width: 1024, height: 1366, label: 'iPad Pro 12.9"', category: 'Tablet', icon: Tablet },
-    'samsung-tab-s8': { width: 800, height: 1280, label: 'Samsung Tab S8', category: 'Tablet', icon: Tablet },
-    'surface-go': { width: 1368, height: 912, label: 'Surface Go', category: 'Tablet', icon: Tablet },
-
-    // Laptops
-    'macbook-air-13': { width: 1440, height: 900, label: 'MacBook Air 13"', category: 'Laptop', icon: Laptop },
-    'macbook-pro-14': { width: 1512, height: 982, label: 'MacBook Pro 14"', category: 'Laptop', icon: Laptop },
-    'macbook-pro-16': { width: 1728, height: 1117, label: 'MacBook Pro 16"', category: 'Laptop', icon: Laptop },
-    'surface-laptop': { width: 1536, height: 1024, label: 'Surface Laptop', category: 'Laptop', icon: Laptop },
-    'dell-xps-13': { width: 1920, height: 1200, label: 'Dell XPS 13', category: 'Laptop', icon: Laptop },
-    'thinkpad-x1': { width: 1920, height: 1080, label: 'ThinkPad X1', category: 'Laptop', icon: Laptop },
-
-    // Desktop Monitors
-    'imac-24': { width: 1920, height: 1080, label: 'iMac 24"', category: 'Desktop', icon: Monitor },
-    'studio-display': { width: 2560, height: 1440, label: 'Studio Display', category: 'Desktop', icon: Monitor },
-    'dell-u2720q': { width: 3840, height: 2160, label: 'Dell 4K 27"', category: 'Desktop', icon: Monitor },
-    'lg-ultrawide': { width: 3440, height: 1440, label: 'LG UltraWide', category: 'Desktop', icon: Monitor },
-    'samsung-crg9': { width: 5120, height: 1440, label: 'Samsung CRG9', category: 'Desktop', icon: Monitor },
-  };
-
-  const categories = {
-    Mobile: {
-      color: 'bg-green-500',
-      devices: Object.entries(screenSizes).filter(([_, device]) => device.category === 'Mobile'),
-    },
-    Tablet: {
-      color: 'bg-blue-500',
-      devices: Object.entries(screenSizes).filter(([_, device]) => device.category === 'Tablet'),
-    },
-    Laptop: {
-      color: 'bg-purple-500',
-      devices: Object.entries(screenSizes).filter(([_, device]) => device.category === 'Laptop'),
-    },
-    Desktop: {
-      color: 'bg-orange-500',
-      devices: Object.entries(screenSizes).filter(([_, device]) => device.category === 'Desktop'),
-    },
-  };
 
   const handleLoadPreview = () => {
     if (!url.trim()) return;
@@ -139,15 +88,17 @@ const App = () => {
     if (activeSize === 'custom' && customWidth) {
       return parseInt(customWidth) || 1440;
     }
-    return screenSizes[activeSize]?.width || 1440;
+    return screenSizes?.[activeSize as keyof typeof screenSizes]?.width || 1440;
   };
 
-  const handleKeyPress = (e) => {
+  const handleKeyPress = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === 'Enter') {
       handleLoadPreview();
     }
   };
-
+  function isDeviceCategory(category: string): category is keyof IDeviceCategories {
+    return ['Mobile', 'Tablet', 'Laptop', 'Desktop', 'Generic'].includes(category);
+  }
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100 p-2 sm:p-4 md:p-6 lg:p-8">
       <div className="max-w-7xl mx-auto w-full">
@@ -163,7 +114,7 @@ const App = () => {
 
         {/* Input Section */}
         <div className="bg-white rounded-lg sm:rounded-xl shadow-lg p-3 sm:p-4 md:p-6 mb-4 sm:mb-6 md:mb-8">
-          <div className="flex flex-col gap-3 sm:gap-4">
+          <div className="flex flex-col gap-3 sm:gap-4 ">
             <div className="space-y-2">
               <label htmlFor="url-input" className="block text-xs sm:text-sm font-medium text-slate-700">
                 Website URL
@@ -179,7 +130,7 @@ const App = () => {
               />
             </div>
 
-            <div className="flex flex-col sm:flex-row gap-2 sm:gap-3">
+            <div className="flex flex-col sm:flex-row gap-2 sm:gap-3 h-[2rem]">
               <Button
                 onClick={handleLoadPreview}
                 disabled={!url.trim() || isLoading}
@@ -207,23 +158,21 @@ const App = () => {
                 <RotateCcw className="h-4 w-4 sm:mr-2" />
                 <span className="hidden sm:inline">Reset</span>
               </Button>
+              <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 sm:gap-4 p-2 sm:p-3 bg-slate-50 rounded-md sm:rounded-lg">
+                <div className="flex items-center gap-2 text-xs sm:text-sm">
+                  <AlertCircle className="h-3 w-3 sm:h-4 sm:w-4 text-blue-600 flex-shrink-0" />
+                  <span className="text-slate-700">Use proxy to bypass iframe restrictions</span>
+                </div>
+                <Button
+                  variant={useProxy ? 'default' : 'outline'}
+                  size="sm"
+                  onClick={toggleProxy}
+                  className="text-xs h-7 px-3 self-end sm:self-auto"
+                >
+                  {useProxy ? 'Proxy On' : 'Proxy Off'}
+                </Button>
+              </div>
             </div>
-          </div>
-
-          {/* Proxy Toggle */}
-          <div className="mt-3 sm:mt-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 sm:gap-4 p-2 sm:p-3 bg-slate-50 rounded-md sm:rounded-lg">
-            <div className="flex items-center gap-2 text-xs sm:text-sm">
-              <AlertCircle className="h-3 w-3 sm:h-4 sm:w-4 text-blue-600 flex-shrink-0" />
-              <span className="text-slate-700">Use proxy to bypass iframe restrictions</span>
-            </div>
-            <Button
-              variant={useProxy ? 'default' : 'outline'}
-              size="sm"
-              onClick={toggleProxy}
-              className="text-xs h-7 px-3 self-end sm:self-auto"
-            >
-              {useProxy ? 'Proxy On' : 'Proxy Off'}
-            </Button>
           </div>
         </div>
 
@@ -268,7 +217,7 @@ const App = () => {
             )}
             {/* Screen Size Controls */}
             <div className="border-b border-slate-200 p-2 sm:p-4">
-              <div className="flex flex-col gap-3 sm:gap-4">
+              <div className="flex items-center justify-between gap-3 sm:gap-4">
                 {/* Category Selector */}
                 <div className="flex flex-wrap gap-2">
                   {Object.entries(categories).map(([categoryName, { color, devices }]) => (
@@ -302,54 +251,68 @@ const App = () => {
 
                 {/* Device Selector */}
                 {activeCategory !== 'Custom' && (
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2">
-                    {categories[activeCategory]?.devices.map(([key, device]) => (
-                      <Button
-                        key={key}
-                        variant={activeSize === key ? 'default' : 'outline'}
-                        onClick={() => setActiveSize(key)}
-                        className={`text-left p-3 h-auto flex flex-col items-start gap-1 ${
-                          activeSize === key ? 'bg-blue-600 text-white' : 'hover:bg-slate-50'
-                        }`}
-                      >
-                        <div className="flex items-center gap-2 w-full">
-                          <device.icon className="h-4 w-4 flex-shrink-0" />
-                          <span className="font-medium text-sm truncate flex-1">{device.label}</span>
-                        </div>
-                        <span className="text-xs opacity-75">
-                          {device.width}px × {device.height}px
-                        </span>
-                      </Button>
-                    ))}
-                  </div>
+                  <Select value={activeSize} onValueChange={setActiveSize}>
+                    <SelectTrigger className="w-full sm:w-[450px] h-[45px]">
+                      <SelectValue placeholder="Select a device size" />
+                    </SelectTrigger>
+                    <SelectContent className="w-full bg-white">
+                      {isDeviceCategory(activeCategory) &&
+                        categories[activeCategory].devices.map(([key, device]) => {
+                          return (
+                            <SelectItem
+                              key={key}
+                              value={key}
+                              className="py-2 w-full flex gap-2 items-center justify-between"
+                            >
+                              <div className="flex items-center gap-2 w-full">
+                                <device.icon className="h-4 w-4 flex-shrink-0" />
+                                <span className="font-medium text-sm truncate flex-1">{device.label}</span>
+                              </div>
+                              <div className="text-xs opacity-75">
+                                {device.width}px × {device.height}px
+                              </div>
+                            </SelectItem>
+                          );
+                        })}
+                    </SelectContent>
+                  </Select>
                 )}
-
-                {/* Custom Width Input */}
-                {activeSize === 'custom' && (
-                  <div className="flex items-center gap-2 w-full sm:w-auto">
-                    <Input
-                      type="number"
-                      placeholder="Width (px)"
-                      value={customWidth}
-                      onChange={(e) => setCustomWidth(e.target.value)}
-                      className="w-full sm:w-32 h-8 text-xs sm:text-sm"
-                      min="320"
-                      max="5120"
-                    />
-                    <span className="text-xs sm:text-sm text-slate-500 whitespace-nowrap">px</span>
-                  </div>
-                )}
-
-                {/* Current Viewport Info */}
-                <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 p-3 bg-slate-50 rounded-lg">
-                  <div className="text-xs sm:text-sm text-slate-600">
-                    <span className="font-semibold">Current viewport:</span> {getCurrentWidth()}px × auto
-                  </div>
-                  {screenSizes[activeSize] && (
-                    <div className="text-xs text-slate-500">
-                      {screenSizes[activeSize].label} | {screenSizes[activeSize].category}
+                <div className="flex gap-2 items-center">
+                  {/* Custom Width Input */}
+                  {activeSize === 'custom' && (
+                    <div className="flex items-center gap-2 w-full sm:w-auto">
+                      <Input
+                        type="number"
+                        placeholder="Width (px)"
+                        value={customWidth}
+                        onChange={(e) => setCustomWidth(e.target.value)}
+                        className="w-full sm:w-32 h-8 text-xs sm:text-sm"
+                        min="320"
+                        max="5120"
+                      />
+                      <span className="text-xs sm:text-sm text-slate-500 whitespace-nowrap">px</span>
                     </div>
                   )}
+
+                  {/* Current Viewport Info */}
+                  <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 p-3 bg-slate-50 rounded-lg">
+                    <div className="text-xs sm:text-sm text-slate-600">
+                      <span className="font-semibold">Current viewport:</span> {getCurrentWidth()}px × auto
+                    </div>
+                    {activeSize !== 'custom' && screenSizes.hasOwnProperty(activeSize) && (
+                      <div className="text-xs text-slate-500">
+                        {
+                          (screenSizes as Record<string, (typeof screenSizes)[keyof typeof screenSizes]>)[activeSize]
+                            .label
+                        }{' '}
+                        |{' '}
+                        {
+                          (screenSizes as Record<string, (typeof screenSizes)[keyof typeof screenSizes]>)[activeSize]
+                            .category
+                        }
+                      </div>
+                    )}
+                  </div>
                 </div>
               </div>
             </div>
@@ -463,7 +426,7 @@ const App = () => {
                     <div className="text-xs text-slate-400">
                       {devices
                         .slice(0, 2)
-                        .map(([_, device]) => device.label)
+                        .map((deviceEntry: [string, { label: string }]) => deviceEntry[1].label)
                         .join(', ')}
                       {devices.length > 2 && ` +${devices.length - 2} more`}
                     </div>
