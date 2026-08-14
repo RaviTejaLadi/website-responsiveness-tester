@@ -1,84 +1,140 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&display=swap');
-
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap');
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-.cm-gutters {
-  padding: 0px;
-  background: inherit !important;
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
 }
 
 @layer base {
+
+  /* Default Light Theme */
   :root {
     --background: 0 0% 98%;
-    --foreground: 210 15% 15%;
+    --foreground: 0 0% 8%;
     --card: 0 0% 100%;
-    --card-foreground: 210 15% 15%;
-    --muted: 210 20% 96%;
-    --muted-foreground: 210 8% 45%;
-    --accent: 210 20% 96%;
-    --accent-foreground: 210 15% 15%;
-    --primary: hsl(197 71% 73%);
-    --primary-foreground: hsl(210 50% 15%);
-    --secondary: hsl(200 25% 65%);
-    --secondary-foreground: hsl(210 50% 15%);
-    --success: hsl(152 60% 40%);
-    --success-foreground: hsl(0 0% 100%);
-    --danger: hsl(358 75% 59%);
-    --danger-foreground: hsl(0 0% 100%);
-    --warning: hsl(38 92% 50%);
-    --warning-foreground: hsl(0 0% 100%);
-    --info: hsl(195 100% 75%);
-    --info-foreground: hsl(210 50% 15%);
-    --help: hsl(220 71% 73%);
-    --help-foreground: hsl(210 50% 15%);
-    --light: hsl(200 30% 96%);
-    --light-foreground: hsl(210 25% 15%);
-    --dark: hsl(210 25% 15%);
-    --dark-foreground: hsl(0 0% 100%);
-    --border: 200 20% 89%;
-    --input: 200 20% 89%;
-    --ring: 197 71% 73%;
+    --card-foreground: 0 0% 8%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 8%;
+    --muted: 0 0% 93%;
+    --muted-foreground: 0 0% 38%;
+    --accent: 0 0% 93%;
+    --accent-foreground: 0 0% 8%;
+    --primary: 0 0% 10%;
+    --primary-foreground: 0 0% 97%;
+    --secondary: 0 0% 20%;
+    --secondary-foreground: 0 0% 100%;
+    --destructive: 0 0% 20%;
+    --destructive-foreground: 0 0% 97%;
+    --success: 0 0% 25%;
+    --success-foreground: 0 0% 97%;
+    --danger: 0 0% 20%;
+    --danger-foreground: 0 0% 97%;
+    --warning: 0 0% 30%;
+    --warning-foreground: 0 0% 97%;
+    --info: 0 0% 35%;
+    --info-foreground: 0 0% 97%;
+    --help: 0 0% 25%;
+    --help-foreground: 0 0% 97%;
+    --light: 0 0% 95%;
+    --light-foreground: 0 0% 8%;
+    --dark: 0 0% 8%;
+    --dark-foreground: 0 0% 100%;
+    --border: 0 0% 84%;
+    --input: 0 0% 84%;
+    --ring: 0 0% 28%;
     --radius: 0.5rem;
-    --icon-color: hsl(200 25% 45%);
+    --hero-glow: 0 0% 18%;
   }
 
+  /* Default Dark Theme */
   .dark {
-    --background: 220 15% 8%;
-    --foreground: 200 30% 95%;
-    --card: 220 15% 10%;
-    --card-foreground: 200 30% 95%;
-    --primary: hsl(197 71% 60%);
-    --primary-foreground: hsl(220 15% 8%);
-    --secondary: hsl(200 20% 40%);
-    --secondary-foreground: hsl(200 30% 95%);
-    --success: hsl(151 55% 42%);
-    --success-foreground: hsl(0 0% 100%);
-    --danger: hsl(358 65% 55%);
-    --danger-foreground: hsl(0 0% 100%);
-    --warning: hsl(32 94% 44%);
-    --warning-foreground: hsl(0 0% 100%);
-    --info: hsl(195 85% 65%);
-    --info-foreground: hsl(220 15% 8%);
-    --help: hsl(220 65% 65%);
-    --help-foreground: hsl(220 15% 8%);
-    --light: hsl(220 12% 12%);
-    --light-foreground: hsl(200 30% 95%);
-    --dark: hsl(220 20% 5%);
-    --dark-foreground: hsl(200 30% 95%);
-    --muted: 220 12% 18%;
-    --muted-foreground: 200 15% 70%;
-    --accent: 220 12% 18%;
-    --accent-foreground: 200 30% 95%;
-    --destructive: 0 84% 28%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 220 12% 25%;
-    --input: 220 12% 25%;
-    --ring: 197 71% 60%;
-    --icon-color: hsl(200 20% 65%);
+    --background: 0 0% 6%;
+    --foreground: 0 0% 96%;
+    --card: 0 0% 9%;
+    --card-foreground: 0 0% 96%;
+    --popover: 0 0% 9%;
+    --popover-foreground: 0 0% 96%;
+    --muted: 0 0% 14%;
+    --muted-foreground: 0 0% 66%;
+    --accent: 0 0% 15%;
+    --accent-foreground: 0 0% 96%;
+    --primary: 0 0% 95%;
+    --primary-foreground: 0 0% 8%;
+    --secondary: 0 0% 74%;
+    --secondary-foreground: 0 0% 100%;
+    --destructive: 0 0% 84%;
+    --destructive-foreground: 0 0% 8%;
+    --success: 0 0% 78%;
+    --success-foreground: 0 0% 8%;
+    --danger: 0 0% 84%;
+    --danger-foreground: 0 0% 8%;
+    --warning: 0 0% 72%;
+    --warning-foreground: 0 0% 8%;
+    --info: 0 0% 68%;
+    --info-foreground: 0 0% 8%;
+    --help: 0 0% 78%;
+    --help-foreground: 0 0% 8%;
+    --light: 0 0% 18%;
+    --light-foreground: 0 0% 95%;
+    --dark: 0 0% 4%;
+    --dark-foreground: 0 0% 95%;
+    --border: 0 0% 22%;
+    --input: 0 0% 22%;
+    --ring: 0 0% 72%;
+    --hero-glow: 0 0% 88%;
   }
 
+  /* Keep legacy theme class names mapped to monochrome tokens. */
+  .ocean,
+  .purple,
+  .emerald,
+  .amber,
+  .rose,
+  .teal {
+    --background: 0 0% 98%;
+    --foreground: 0 0% 8%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 8%;
+    --muted: 0 0% 93%;
+    --muted-foreground: 0 0% 38%;
+    --accent: 0 0% 93%;
+    --accent-foreground: 0 0% 8%;
+    --primary: 0 0% 10%;
+    --primary-foreground: 0 0% 97%;
+    --secondary: 0 0% 20%;
+    --secondary-foreground: 0 0% 100%;
+    --border: 0 0% 84%;
+    --input: 0 0% 84%;
+    --ring: 0 0% 28%;
+  }
+
+  .ocean.dark,
+  .purple.dark,
+  .emerald.dark,
+  .amber.dark,
+  .rose.dark,
+  .teal.dark {
+    --background: 0 0% 6%;
+    --foreground: 0 0% 96%;
+    --card: 0 0% 9%;
+    --card-foreground: 0 0% 96%;
+    --muted: 0 0% 14%;
+    --muted-foreground: 0 0% 66%;
+    --accent: 0 0% 15%;
+    --accent-foreground: 0 0% 96%;
+    --primary: 0 0% 95%;
+    --primary-foreground: 0 0% 8%;
+    --secondary: 0 0% 74%;
+    --secondary-foreground: 0 0% 100%;
+    --border: 0 0% 22%;
+    --input: 0 0% 22%;
+    --ring: 0 0% 72%;
+  }
+
+  /* Scrollbar Styles */
   ::-webkit-scrollbar {
     width: 5px;
   }
@@ -88,28 +144,16 @@
   }
 
   ::-webkit-scrollbar-thumb {
-    background: var(--icon-color);
+    background: hsl(var(--muted-foreground));
     border-radius: 5px;
   }
 
   * {
     scrollbar-width: thin;
-    scrollbar-color: var(--icon-color) transparent;
+    scrollbar-color: hsl(var(--muted-foreground)) transparent;
   }
 
-  @media (prefers-color-scheme: dark) {
-    ::-webkit-scrollbar-thumb {
-      background: hsl(200 20% 65%);
-      /* sky blue gray */
-    }
-
-    * {
-      scrollbar-color: hsl(200 20% 65%) transparent;
-      /* sky blue gray */
-    }
-  }
-
-  /* NUMBER RENDERER */
+  /* Custom Animations */
   .clip-path-hexagon {
     clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
   }
@@ -157,17 +201,91 @@
       transform: rotate(0deg);
     }
   }
-}
 
-@layer base {
-
+  /* Base Styles */
   *,
   *::before,
   *::after {
-    @apply m-0 box-border p-0 font-sans tracking-[0.01rem];
+    @apply m-0 box-border p-0;
+    font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
   }
 
   body {
     @apply bg-background text-foreground;
+    font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  code,
+  kbd,
+  pre,
+  samp {
+    font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+}
+
+@keyframes float-orb-1 {
+  0% {
+    transform: translate(-50%, -50%) scale(1) rotate(0deg);
+  }
+
+  50% {
+    transform: translate(-50%, -50%) scale(1.1) rotate(180deg);
+  }
+
+  100% {
+    transform: translate(-50%, -50%) scale(1) rotate(360deg);
+  }
+}
+
+@keyframes float-orb-2 {
+  0% {
+    transform: translate(50%, -50%) scale(1) rotate(0deg);
+  }
+
+  50% {
+    transform: translate(50%, -50%) scale(0.9) rotate(-180deg);
+  }
+
+  100% {
+    transform: translate(50%, -50%) scale(1) rotate(-360deg);
+  }
+}
+
+@keyframes float-orb-3 {
+  0% {
+    transform: translate(-50%, 50%) scale(1) rotate(0deg);
+  }
+
+  50% {
+    transform: translate(-50%, 50%) scale(1.15) rotate(180deg);
+  }
+
+  100% {
+    transform: translate(-50%, 50%) scale(1) rotate(360deg);
+  }
+}
+
+@keyframes pattern-drift {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+
+  25% {
+    transform: translate(10px, -10px) rotate(90deg);
+  }
+
+  50% {
+    transform: translate(-5px, 5px) rotate(180deg);
+  }
+
+  75% {
+    transform: translate(-10px, -5px) rotate(270deg);
+  }
+
+  100% {
+    transform: translate(0, 0) rotate(360deg);
   }
 }
