@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="bp-pastel-bg" x1="4" y1="4" x2="60" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#a78bfa" />
+      <stop offset="50%" stop-color="#60a5fa" />
+      <stop offset="100%" stop-color="#fb7185" />
+    </linearGradient>
+    <radialGradient id="bp-sheen" cx="25%" cy="18%" r="60%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.48" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="64" height="64" rx="18" fill="url(#bp-pastel-bg)" />
+  <rect width="64" height="64" rx="18" fill="url(#bp-sheen)" />
+  <rect x="1.5" y="1.5" width="61" height="61" rx="16.5" stroke="white" stroke-opacity="0.5" stroke-width="1.5" />
+  <rect x="12" y="16" width="38" height="26" rx="6" fill="white" fill-opacity="0.18" stroke="white" stroke-width="3.2" />
+  <path d="M12 24H50" stroke="white" stroke-width="2.2" stroke-opacity="0.7" />
+  <rect x="33" y="29" width="16" height="21" rx="4.5" fill="#fdfaff" stroke="white" stroke-width="2.5" />
+  <rect x="36" y="34" width="10" height="8" rx="2" fill="#a78bfa" fill-opacity="0.55" />
+  <circle cx="41" cy="45.5" r="1.4" fill="#60a5fa" />
+  <path d="M22 42V49M17 49H27" stroke="white" stroke-width="3" stroke-linecap="round" />
+</svg>

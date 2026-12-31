@@ -3,9 +3,44 @@
 
 <head>
   <meta charset="UTF-8" />
-  <link rel="icon" type="image/svg+xml" href="/vite.svg" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BreakPoint Studio</title>
+  <meta name="color-scheme" content="light dark" />
+  <title>BreakPoint Studio — Colorful Responsive Design Playground</title>
+  <meta
+    name="description"
+    content="See how your website looks on every screen size. Preview, resize, and compare 165+ phones, tablets, laptops, and desktops in a soft, colorful, beginner-friendly studio."
+  />
+  <meta property="og:title" content="BreakPoint Studio — Colorful Responsive Design Playground" />
+  <meta
+    property="og:description"
+    content="Test every screen size effortlessly with realistic device frames, multi-device compare wall, drag-to-resize handles, and shareable preview links."
+  />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#fbf9ff" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#141320" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('bp_theme_v2');
+        var mode = saved === 'dark' || saved === 'light' ? saved : 'light';
+        document.documentElement.classList.toggle('dark', mode === 'dark');
+        document.documentElement.style.colorScheme = mode;
+        var allowed = ['ocean', 'purple', 'emerald', 'amber', 'rose', 'teal'];
+        var accent = localStorage.getItem('colorTheme');
+        document.documentElement.classList.add(allowed.indexOf(accent) !== -1 ? accent : 'ocean');
+      } catch (e) {
+        document.documentElement.classList.add('ocean');
+        document.documentElement.style.colorScheme = 'light';
+      }
+    })();
+  </script>
 </head>
 
 <body>

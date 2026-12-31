@@ -3,23 +3,23 @@ import { screenSizes } from './screenSizes';
 
 export const categories: IDeviceCategories = {
   Mobile: {
-    color: 'bg-zinc-900',
+    color: 'bg-violet-500',
     devices: Object.entries(screenSizes).filter(([, device]) => device.category === 'Mobile'),
   },
   Tablet: {
-    color: 'bg-zinc-800',
+    color: 'bg-sky-500',
     devices: Object.entries(screenSizes).filter(([, device]) => device.category === 'Tablet'),
   },
   Laptop: {
-    color: 'bg-zinc-700',
+    color: 'bg-emerald-500',
     devices: Object.entries(screenSizes).filter(([, device]) => device.category === 'Laptop'),
   },
   Desktop: {
-    color: 'bg-zinc-600',
+    color: 'bg-orange-500',
     devices: Object.entries(screenSizes).filter(([, device]) => device.category === 'Desktop'),
   },
   Generic: {
-    color: 'bg-zinc-500',
+    color: 'bg-rose-500',
     devices: Object.entries(screenSizes).filter(([, device]) => device.category === 'Generic'),
   },
 };

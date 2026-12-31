@@ -9,6 +9,8 @@ export interface ScreenSize {
   label: string;
   category: DeviceCategory;
   icon: LucideIcon;
+  dpr?: number;
+  brand?: string;
 }
 
 export interface IScreenSizes {
